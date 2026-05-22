@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国内新能源汽车行业速通报告</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Noto Sans SC', sans-serif; }
+@media print {
+  body { background: white !important; color: #1f2937 !important; }
+  nav { display: none !important; }
+  .no-print { display: none !important; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+html { scroll-behavior: smooth; }
+.nav-link { transition: color 0.2s; }
+.nav-link:hover { color: #4f46e5; }
+.card-hover:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); transform: translateY(-1px); transition: all 0.2s; }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+<!-- Navigation -->
+<nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm border-b border-gray-200 z-50 no-print">
+<div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between">
+<span class="font-semibold text-indigo-600 text-sm">国内新能源汽车行业速通报告</span>
+<div class="hidden md:flex gap-4 text-xs text-gray-500">
+<a href="#hero" class="nav-link">概览</a>
+<a href="#words" class="nav-link">20词</a>
+<a href="#players" class="nav-link">玩家</a>
+<a href="#timeline" class="nav-link">大事记</a>
+<a href="#deep" class="nav-link">深挖</a>
+<a href="#connect" class="nav-link">全景</a>
+<a href="#traps" class="nav-link">避坑</a>
+<a href="#guide" class="nav-link">入行</a>
+</div>
+</div>
+</nav>
+
+<div class="max-w-5xl mx-auto px-4 pt-16 pb-20">
+
+<!-- Hero -->
+<section id="hero" class="mt-8 mb-12">
+<div class="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-2xl p-8 md:p-12 text-white">
+<h1 class="text-3xl md:text-4xl font-bold mb-3">国内新能源汽车行业</h1>
+<p class="text-indigo-100 text-lg mb-8">把燃油车的发动机、变速箱换成电池、电机、电控，加上一套软件系统让车能自己开。2025年中国卖了1649万辆，渗透率全球第一。</p>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-white/15 rounded-xl p-4 text-center backdrop-blur-sm">
+<div class="text-2xl md:text-3xl font-bold">1649万</div>
+<div class="text-indigo-200 text-sm mt-1">2025年销量（辆）</div>
+</div>
+<div class="bg-white/15 rounded-xl p-4 text-center backdrop-blur-sm">
+<div class="text-2xl md:text-3xl font-bold">50.8%</div>
+<div class="text-indigo-200 text-sm mt-1">新车渗透率</div>
+</div>
+<div class="bg-white/15 rounded-xl p-4 text-center backdrop-blur-sm">
+<div class="text-2xl md:text-3xl font-bold">261.5万</div>
+<div class="text-indigo-200 text-sm mt-1">出口量（辆）</div>
+</div>
+<div class="bg-white/15 rounded-xl p-4 text-center backdrop-blur-sm">
+<div class="text-2xl md:text-3xl font-bold">No.1</div>
+<div class="text-indigo-200 text-sm mt-1">全球产销11连冠</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Sales Trend Chart -->
+<section class="mb-12">
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+<h3 class="text-lg font-semibold mb-4 border-l-4 border-indigo-500 pl-3">新能源汽车年销量趋势（万辆）</h3>
+<div style="height:280px"><canvas id="salesChart"></canvas></div>
+</div>
+</section>
+
+<!-- 20 Word Map -->
+<section id="words" class="mb-12">
+<h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-3">20词地图</h2>
+<div class="space-y-4">
+<div>
+<h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">基础概念</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-indigo-600 font-semibold">三电系统</span><p class="text-xs text-gray-500 mt-1">电池+电机+电控，新能源车的"心脏"</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-indigo-600 font-semibold">CLTC续航</span><p class="text-xs text-gray-500 mt-1">国内续航测试标准，实际打7-8折</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-indigo-600 font-semibold">双积分</span><p class="text-xs text-gray-500 mt-1">逼车企造新能源的政策"大棒"</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-indigo-600 font-semibold">刀片电池</span><p class="text-xs text-gray-500 mt-1">比亚迪王牌，安全+省空间</p></div>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">核心流程</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-emerald-600 font-semibold">CTP/CTC</span><p class="text-xs text-gray-500 mt-1">电池封装进化，省掉模组或做进底盘</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-emerald-600 font-semibold">一体化压铸</span><p class="text-xs text-gray-500 mt-1">特斯拉革命，60多个零件压成1块</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-emerald-600 font-semibold">OTA升级</span><p class="text-xs text-gray-500 mt-1">像手机一样给汽车"空中升级"</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-emerald-600 font-semibold">充电/换电</span><p class="text-xs text-gray-500 mt-1">两种"加油"方式，充是主流换是小众</p></div>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">商业模式</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-amber-600 font-semibold">直营模式</span><p class="text-xs text-gray-500 mt-1">车企直接卖车，全国统一价</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-amber-600 font-semibold">增程式</span><p class="text-xs text-gray-500 mt-1">小发动机发电，没有续航焦虑</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-amber-600 font-semibold">鸿蒙智行</span><p class="text-xs text-gray-500 mt-1">华为不造车但"啥都管"</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-amber-600 font-semibold">价格战</span><p class="text-xs text-gray-500 mt-1">全行业无差别降价，利润打穿</p></div>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">利益格局</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-rose-600 font-semibold">宁德时代</span><p class="text-xs text-gray-500 mt-1">动力电池老大哥，市占率45%</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-rose-600 font-semibold">比亚迪</span><p class="text-xs text-gray-500 mt-1">全栈自研+垂直整合，全球销冠</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-rose-600 font-semibold">激光雷达vs纯视觉</span><p class="text-xs text-gray-500 mt-1">智驾路线之争</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-rose-600 font-semibold">车规级芯片</span><p class="text-xs text-gray-500 mt-1">比手机芯片严10倍，国产替代中</p></div>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">前沿信号</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-purple-600 font-semibold">固态电池</span><p class="text-xs text-gray-500 mt-1">下一代电池，还在量产路上</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-purple-600 font-semibold">城市NOA</span><p class="text-xs text-gray-500 mt-1">城里自动驾驶，2025智驾焦点</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-purple-600 font-semibold">800V高压</span><p class="text-xs text-gray-500 mt-1">10分钟充400公里</p></div>
+<div class="bg-white rounded-lg shadow-sm border border-gray-200 p-3 card-hover"><span class="text-purple-600 font-semibold">出海/关税</span><p class="text-xs text-gray-500 mt-1">杀向全球，但关税壁垒在加高</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Key Players -->
+<section id="players" class="mb-12">
+<h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-3">关键玩家</h2>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-indigo-500"></span><h3 class="font-bold text-lg">比亚迪</h3></div>
+<p class="text-sm text-gray-600">行业唯一"全链路选手"。电池、芯片、电机、整车全自己造。2025年卖460万辆，全球纯电销量首超特斯拉。海外年销首次突破100万辆。</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-emerald-500"></span><h3 class="font-bold text-lg">吉利汽车</h3></div>
+<p class="text-sm text-gray-600">转型最成功的传统车企。2025年新能源销量168.8万辆、同比增长90%。银河打主流、领克打潮牌、极氪打高端，品牌矩阵打法成熟。</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-blue-500"></span><h3 class="font-bold text-lg">宁德时代</h3></div>
+<p class="text-sm text-gray-600">动力电池界的"台积电"。市占率45%，几乎所有主流车企都是它的客户。麒麟电池、神行超充是技术标杆，车企对"被卡脖子"越来越焦虑。</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-amber-500"></span><h3 class="font-bold text-lg">华为（鸿蒙智行）</h3></div>
+<p class="text-sm text-gray-600">"不造车，帮车企造好车"。鸿蒙座舱+ADS智驾是核心武器。问界M9是代表作，五大品牌覆盖20-150万价格带，2025年全系销59万辆。</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-red-500"></span><h3 class="font-bold text-lg">特斯拉中国</h3></div>
+<p class="text-sm text-gray-600">曾经的"信仰图腾"，在华年销62.6万辆，同比下滑4.8%。在智能化和座舱体验上已被中国品牌赶超。最大变数是FSD能否在中国落地。</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-violet-500"></span><h3 class="font-bold text-lg">蔚来汽车</h3></div>
+<p class="text-sm text-gray-600">"换电"路线的孤独先行者。砸数百亿建换电站，走高端路线+用户社区。2025年销量32.6万辆，烧钱最多、争议最大、最有性格的一家。</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-teal-500"></span><h3 class="font-bold text-lg">理想汽车</h3></div>
+<p class="text-sm text-gray-600">靠"增程式"杀出血路，精准锁定"奶爸车"。冰箱彩电大沙发，家庭用户爱得不行。2025年销量40.6万首次同比下滑19%，正经历纯电转型阵痛。</p>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 card-hover">
+<div class="flex items-center gap-2 mb-2"><span class="w-3 h-3 rounded-full bg-orange-500"></span><h3 class="font-bold text-lg">小鹏/零跑/小米</h3></div>
+<p class="text-sm text-gray-600">小鹏：智驾灵魂标签，2025年交付43万辆增长126%。零跑：全域自研性价比之王，销量60万增103%。小米：跨界流量之王，首年41万辆。</p>
+</div>
+</div>
+</section>
+
+<!-- Market Share Chart -->
+<section class="mb-12">
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+<h3 class="text-lg font-semibold mb-4 border-l-4 border-indigo-500 pl-3">2025年新能源车企销量份额</h3>
+<div style="height:280px"><canvas id="shareChart"></canvas></div>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+<h3 class="text-lg font-semibold mb-4 border-l-4 border-indigo-500 pl-3">整车成本结构</h3>
+<div style="height:280px"><canvas id="costChart"></canvas></div>
+</div>
+</div>
+</section>
+
+<!-- Timeline -->
+<section id="timeline" class="mb-12">
+<h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-3">行业大事记</h2>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="flex flex-col items-center"><div class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2009</div><div class="w-px flex-1 bg-indigo-200 mt-2"></div></div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 pb-4"><h4 class="font-semibold">"十城千辆"启动</h4><p class="text-sm text-gray-600 mt-1">四部委联合启动，每年选10个城市推广1000辆新能源车。中国新能源汽车产业化的起点。</p></div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center"><div class="w-12 h-12 bg-indigo-100 text-indigo-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2013</div><div class="w-px flex-1 bg-indigo-200 mt-2"></div></div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 pb-4"><h4 class="font-semibold">补贴全国铺开，新势力萌芽</h4><p class="text-sm text-gray-600 mt-1">国补3.5-6万元+地方1:1配套。特斯拉在华销量暴增十倍。蔚来、小鹏开始筹备。</p></div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center"><div class="w-12 h-12 bg-red-100 text-red-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2016</div><div class="w-px flex-1 bg-gray-200 mt-2"></div></div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 pb-4"><h4 class="font-semibold">骗补事件暴雷</h4><p class="text-sm text-gray-600 mt-1">"空壳车"骗取补贴，行业震动。政府收紧补贴、提高门槛，补贴"退坡"成主旋律。</p></div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center"><div class="w-12 h-12 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2018</div><div class="w-px flex-1 bg-emerald-200 mt-2"></div></div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 pb-4"><h4 class="font-semibold">特斯拉独资建厂</h4><p class="text-sm text-gray-600 mt-1">中国首次允许外资独资建厂。上海超级工厂"当年拿地、当年开工"。催生宁德时代等强势供应链。</p></div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center"><div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2020</div><div class="w-px flex-1 bg-amber-200 mt-2"></div></div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 pb-4"><h4 class="font-semibold">渗透率突破5%，"奇点"到来</h4><p class="text-sm text-gray-600 mt-1">十年从0到5%，接下来三年5%→13%→27%→36%，远超所有人预期。</p></div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center"><div class="w-12 h-12 bg-rose-100 text-rose-700 rounded-full flex items-center justify-center text-sm font-bold shrink-0">2023</div><div class="w-px flex-1 bg-rose-200 mt-2"></div></div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 pb-4"><h4 class="font-semibold">价格战全面爆发</h4><p class="text-sm text-gray-600 mt-1">特斯拉率先降价，比亚迪跟进，全行业卷入。行业毛利率从18%被打到12%以下，至今未结束。</p></div>
+</div>
+<div class="flex gap-4">
+<div class="flex flex-col items-center"><div class="w-12 h-12 bg-indigo-500 text-white rounded-full flex items-center justify-center text-sm font-bold shrink-0">2025</div><div class="w-px flex-1 bg-indigo-200 mt-2"></div></div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5 pb-4 border-l-4 border-indigo-500"><h4 class="font-semibold text-indigo-700">渗透率突破50% 🔥</h4><p class="text-sm text-gray-600 mt-1">产销双超1600万辆。比亚迪纯电首超特斯拉。自主品牌份额65%。L3自动驾驶首次获批。</p></div>
+</div>
+</div>
+</section>
+
+<!-- Deep Dive (8 selected entries) -->
+<section id="deep" class="mb-12">
+<h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-3">逐词深挖（精选8词条）</h2>
+
+<!-- 三电系统 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-2 py-1 rounded mb-3">故事型</span>
+<h3 class="text-xl font-bold mb-3">三电系统：电池+电机+电控</h3>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">如果你在新能源汽车行业待一天，"三电"这个词你至少会听到20遍。2001年，万钢向国务院建议：中国在燃油车领域追赶了半个世纪都没追上，但在电动车领域大家几乎同一条起跑线上。为什么不换条赛道？</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3"><strong>电池</strong>占整车成本35%-40%，决定续航和安全。主流是磷酸铁锂（比亚迪刀片电池）和三元锂（宁德时代）。<strong>电机</strong>取代发动机，瞬间输出最大扭矩，所以电车加速比油车快。<strong>电控</strong>是"大脑"，毫秒级协调电池和电机，决定驾驶体验。</p>
+<p class="text-sm text-gray-700 leading-relaxed">三电像人体的三个系统：电池是血液（储能），电机是肌肉（做功），电控是神经系统（协调）。比亚迪能超越特斯拉，核心原因就是三电全栈自研。</p>
+</div>
+
+<!-- CLTC续航 对比型 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-1 rounded mb-3">对比辨析型</span>
+<h3 class="text-xl font-bold mb-3">CLTC vs NEDC vs WLTP：续航标准之争</h3>
+<div class="grid md:grid-cols-3 gap-4 mb-4">
+<div class="bg-gray-50 rounded-lg p-4"><h4 class="font-semibold text-red-600 text-sm mb-2">NEDC（已淘汰）</h4><p class="text-xs text-gray-600">全程匀速、不开空调、不堵车。实际打6-7折，基本没参考价值。</p></div>
+<div class="bg-gray-50 rounded-lg p-4 border-2 border-amber-300"><h4 class="font-semibold text-amber-600 text-sm mb-2">CLTC（国内主流）</h4><p class="text-xs text-gray-600">加了低速启停，仍是实验室环境。车企宣传主力数字，实际打7-8折。</p></div>
+<div class="bg-gray-50 rounded-lg p-4"><h4 class="font-semibold text-emerald-600 text-sm mb-2">WLTP（最真实）</h4><p class="text-xs text-gray-600">全球最严苛标准，覆盖真实场景。数据最接近实际续航。</p></div>
+</div>
+<p class="text-sm text-gray-700"><strong>选车建议</strong>：优先看WLTP数据，CLTC打7.5折。电池度数（kWh）比续航里程更诚实——100度电的电池一定比60度跑得远。</p>
+</div>
+
+<!-- 刀片电池 场景型 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-1 rounded mb-3">场景走读型</span>
+<h3 class="text-xl font-bold mb-3">刀片电池：一块电池的"人生旅程"</h3>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">你是一块刀片电池，躺在比亚迪的弗迪电池工厂里。你不是圆柱形也不是方块形，而是被拉长压扁，变成一把"刀"——长近1米，宽约10厘米，薄得像一本书。</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">传统电池是"电芯→模组→电池包"三级结构。刀片电池直接省掉"模组"——电芯本身又长又扁，可以直接排成电池包。这就是CTP技术。同样大小的电池包，刀片能装下更多电量。</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">2020年3月，针刺测试视频全网传播：钢针刺穿刀片电池，没起火没爆炸。同场三元锂电池瞬间火光冲天。"刀片电池=安全"的印象就此形成。</p>
+<p class="text-sm text-gray-700 leading-relaxed">2025年，磷酸铁锂电池在中国装车量占比已超70%。刀片电池证明了：结构创新同样可以让磷酸铁锂打进中高端市场。</p>
+</div>
+
+<!-- 增程式 故事型 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-2 py-1 rounded mb-3">故事型</span>
+<h3 class="text-xl font-bold mb-3">增程式（EREV）："落后技术"的逆袭</h3>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">2021年，整个行业都在嘲笑理想汽车的增程式："发动机发电、电再驱动车轮，这不是脱裤子放屁吗？"三年后，嘲笑声消失了。2025年，增程/插混占新能源销量超40%。</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">增程车的逻辑：电池驱动车轮（跟纯电一样加速快、使用成本低），车上再加一个小发动机专门发电。电池没电时发动机启动发电，续航从200公里变成1000公里。</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">李想看到了中国家庭用车的真实场景：日常通勤50公里内纯电够用，过年回老家发动机发电补能无焦虑。比亚迪DM-i杀入10万以下，问界增程版是销量主力。</p>
+<p class="text-sm text-gray-700 leading-relaxed"><em>"纯电是信仰，增程是真香。"</em>但环保主义者认为这只是过渡技术——如果不充电只用油，油耗可能比燃油车还高。</p>
+</div>
+
+<!-- 鸿蒙智行 故事型 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-indigo-100 text-indigo-700 text-xs font-semibold px-2 py-1 rounded mb-3">故事型</span>
+<h3 class="text-xl font-bold mb-3">鸿蒙智行：华为的"不造车"战略</h3>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">2021年，华为宣布"不造车，帮车企造好车"。三种模式：零部件（卖芯片传感器）、HI模式（全栈方案）、鸿蒙智行模式（深度参与一切）。</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">鸿蒙智行模式下，华为从产品定义、设计、供应链到销售全面介入，合作车企更像"代工厂"。问界M5/M7/M9是代表作。核心武器是<strong>鸿蒙座舱</strong>（国内体验最好之一）和<strong>ADS智驾系统</strong>（激光雷达+视觉融合，城市NOA第一梯队）。</p>
+<p class="text-sm text-gray-700 leading-relaxed">2025年鸿蒙智行全系销59万辆。五大品牌覆盖20-150万。但有人担心华为话语权过大，车企沦为代工厂。</p>
+</div>
+
+<!-- 价格战 场景型 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-red-100 text-red-700 text-xs font-semibold px-2 py-1 rounded mb-3">场景走读型</span>
+<h3 class="text-xl font-bold mb-3">价格战：史上最惨烈的三年纪</h3>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">2023年1月6日，特斯拉宣布Model 3/Y大幅降价，最高降幅4.8万。三天后比亚迪跟进，问界跟进，小鹏跟进……全行业卷入无差别价格战，至今未结束。</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">比亚迪秦PLUS DM-i杀到9.98万，特斯拉Model 3跌破20万。2024年比亚迪推出"荣耀版"再降、"冠军版"再降。行业平均毛利率从18%跌到12%以下，部分品牌每卖一辆亏几千到几万。</p>
+<p class="text-sm text-gray-700 leading-relaxed">根本原因：产能2500万辆，实际销售1650万辆，利用率不到70%。所有人抢份额，蛋糕增长跟不上产能扩张。2026年购置税减半进一步加剧"赶紧卖"的焦虑。</p>
+</div>
+
+<!-- 城市NOA 场景型 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-1 rounded mb-3">场景走读型</span>
+<h3 class="text-xl font-bold mb-3">城市NOA：让车在城市里自己开</h3>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">你坐在一辆2025年的问界M9里，双手离开方向盘，车自己变道、跟车、上下匝道。前方慢车，自动变道超车。导航提示2公里后下匝道，提前变到最右侧。这就是城市NOA。</p>
+<p class="text-sm text-gray-700 leading-relaxed mb-3">路径：感知层（激光雷达+摄像头+毫米波雷达"看到"环境）→ 决策层（AI芯片毫秒级处理，端到端大模型"学会"开车）→ 执行层（转向加速刹车自动完成）。</p>
+<p class="text-sm text-gray-700 leading-relaxed">2024年是"爆发元年"——华为、小鹏率先推送无图城市NOA。到2025年底覆盖全国主要城市，但体验差异很大。目前仍是L2+，法律上人要全程监控。2025年12月工信部首次批准两款L3车型上路。</p>
+</div>
+
+<!-- 充电vs换电 对比型 -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<span class="inline-block bg-emerald-100 text-emerald-700 text-xs font-semibold px-2 py-1 rounded mb-3">对比辨析型</span>
+<h3 class="text-xl font-bold mb-3">充电 vs 换电：两条补能路线</h3>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-blue-50 rounded-lg p-4">
+<h4 class="font-semibold text-blue-700 mb-2">充电（主流）</h4>
+<ul class="text-xs text-gray-700 space-y-1">
+<li>慢充8-10h / 快充30-60min / 超充15-20min</li>
+<li>全国约800万台桩，到处都有</li>
+<li>几乎所有新能源车都支持</li>
+<li>建设成本低，几万元一座</li>
+</ul>
+</div>
+<div class="bg-violet-50 rounded-lg p-4">
+<h4 class="font-semibold text-violet-700 mb-2">换电（小众）</h4>
+<ul class="text-xs text-gray-700 space-y-1">
+<li>3-5分钟换完，接近加油速度</li>
+<li>约3000座站，集中在一二线城市</li>
+<li>目前只有蔚来等少数品牌</li>
+<li>建设成本高，约300万元一座</li>
+</ul>
+</div>
+</div>
+<p class="text-sm text-gray-700 mt-3">充电是绝对主流，适合90%场景。换电适合网约车/高速等高频补能。最大变数是800V超充——如果10-15分钟充400公里成为常态，换电的速度优势会被削弱。</p>
+</div>
+</section>
+
+<!-- Connect the Dots -->
+<section id="connect" class="mb-12">
+<h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-3">串点成面</h2>
+
+<!-- Industry Chain -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<h3 class="text-lg font-semibold mb-4">产业链全景</h3>
+<div class="flex flex-col gap-3">
+<div class="bg-amber-50 border border-amber-200 rounded-lg p-4">
+<h4 class="font-semibold text-amber-700 text-sm mb-2">上游原材料</h4>
+<p class="text-xs text-gray-600">锂矿（天齐/赣锋）→ 钴矿（华友）→ 正极材料（容百/当升）→ 负极材料（贝特瑞）→ 隔膜（恩捷）→ 电解液（天赐）</p>
+</div>
+<div class="text-center text-gray-400">▼</div>
+<div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+<h4 class="font-semibold text-blue-700 text-sm mb-2">中游核心零部件</h4>
+<p class="text-xs text-gray-600"><strong>动力电池</strong>：宁德时代45% + 比亚迪25% + 中创新航7%（<strong>三电系统、CTP/CTC、刀片电池</strong>）<br><strong>电机电控</strong>：汇川/比亚迪（<strong>三电系统</strong>）<br><strong>智能芯片</strong>：英伟达/高通/华为/地平线（<strong>车规级芯片、激光雷达</strong>）</p>
+</div>
+<div class="text-center text-gray-400">▼</div>
+<div class="bg-emerald-50 border border-emerald-200 rounded-lg p-4">
+<h4 class="font-semibold text-emerald-700 text-sm mb-2">下游整车与服务</h4>
+<p class="text-xs text-gray-600"><strong>整车</strong>：比亚迪460万辆 / 吉利168万 / 长安111万（<strong>比亚迪、增程式、价格战</strong>）<br><strong>销售</strong>：直营+经销商混合（<strong>直营模式、鸿蒙智行</strong>）<br><strong>补能</strong>：充电桩800万台 / 换电站3000座（<strong>充电/换电、800V高压</strong>）<br><strong>智能</strong>：城市NOA覆盖主要城市（<strong>城市NOA、OTA</strong>）<br><strong>出海</strong>：出口261.5万辆（<strong>出海/关税</strong>）</p>
+</div>
+</div>
+</div>
+
+<!-- 20-Word Relationship SVG -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-4">
+<h3 class="text-lg font-semibold mb-4">20词关系网</h3>
+<div id="svgContainer" class="flex justify-center"></div>
+</div>
+
+<!-- Income Table -->
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+<h3 class="text-lg font-semibold mb-4 border-l-4 border-indigo-500 pl-3">从业者收入梯度</h3>
+<div class="overflow-x-auto">
+<table class="w-full text-sm">
+<thead><tr class="bg-gray-50"><th class="text-left p-3 font-semibold">角色</th><th class="text-left p-3 font-semibold">月收入区间</th><th class="text-left p-3 font-semibold">说明</th></tr></thead>
+<tbody>
+<tr class="border-t border-gray-100"><td class="p-3">一线工人（电池厂/整车厂）</td><td class="p-3 font-mono text-xs">6000-10000元</td><td class="p-3 text-gray-600">产线工人，加班多，技术岗可到1.5万</td></tr>
+<tr class="border-t border-gray-100 bg-gray-50"><td class="p-3">一线销售（门店顾问）</td><td class="p-3 font-mono text-xs">5000-8000+提成</td><td class="p-3 text-gray-600">底薪不高，销冠月入1.5-2万</td></tr>
+<tr class="border-t border-gray-100"><td class="p-3">工程师（三电/软件/智驾）</td><td class="p-3 font-mono text-xs">15000-40000元</td><td class="p-3 text-gray-600">智驾算法最贵，5年经验可达5万+</td></tr>
+<tr class="border-t border-gray-100 bg-gray-50"><td class="p-3">区域经理/中层</td><td class="p-3 font-mono text-xs">20000-50000元</td><td class="p-3 text-gray-600">车企区域销售、供应链管理</td></tr>
+<tr class="border-t border-gray-100"><td class="p-3">门店投资人（经销商）</td><td class="p-3 font-mono text-xs">波动极大</td><td class="p-3 text-gray-600">好年景10万+/月，价格战中可能亏损</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<!-- Traps -->
+<section id="traps" class="mb-12">
+<h2 class="text-2xl font-bold mb-6 border-l-4 border-red-500 pl-3">常见坑/陷阱</h2>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-red-50 rounded-xl border border-red-200 p-5">
+<h4 class="font-bold text-red-700 mb-2">续航虚标</h4>
+<p class="text-xs text-gray-700">CLTC标700km，冬天高速可能只跑400km。这是行业通病，不是个别品牌。</p>
+<p class="text-xs text-red-600 mt-2 font-medium">避坑：看电池度数(kWh)而非续航，查冬测数据。</p>
+</div>
+<div class="bg-amber-50 rounded-xl border border-amber-200 p-5">
+<h4 class="font-bold text-amber-700 mb-2">三电质保陷阱</h4>
+<p class="text-xs text-gray-700">"终身质保"藏限制：首任车主、年里程限3万公里、必须4S店保养、电池衰减到70%以下才管。</p>
+<p class="text-xs text-amber-600 mt-2 font-medium">避坑：逐条读质保条款，口头承诺写进合同。</p>
+</div>
+<div class="bg-amber-50 rounded-xl border border-amber-200 p-5">
+<h4 class="font-bold text-amber-700 mb-2">经销商跑路</h4>
+<p class="text-xs text-gray-700">超1万家新能源4S店退市。交了全款提不到车，延保成废纸，合格证被抵押。</p>
+<p class="text-xs text-amber-600 mt-2 font-medium">避坑：选直营店或大集团门店，订金优于定金。</p>
+</div>
+<div class="bg-red-50 rounded-xl border border-red-200 p-5">
+<h4 class="font-bold text-red-700 mb-2">价格战背刺</h4>
+<p class="text-xs text-gray-700">新车半年降价3-5万，老车主损失车价10-20%。永远没有"底"。</p>
+<p class="text-xs text-red-600 mt-2 font-medium">避坑：不要"抄底"心态，优先头部品牌保值率更好。</p>
+</div>
+<div class="bg-amber-50 rounded-xl border border-amber-200 p-5">
+<h4 class="font-bold text-amber-700 mb-2">OTA降级/锁电</h4>
+<p class="text-xs text-gray-700">升级后续航缩水、充电变慢。OTA本应越来越好用，偶尔"越更新越差"。</p>
+<p class="text-xs text-amber-600 mt-2 font-medium">避坑：更新前看说明，留意续航变化，保留升级前数据。</p>
+</div>
+<div class="bg-red-50 rounded-xl border border-red-200 p-5">
+<h4 class="font-bold text-red-700 mb-2">保险贵</h4>
+<p class="text-xs text-gray-700">保费比同价位燃油车高20-30%。电池昂贵、一体压铸维修成本高。</p>
+<p class="text-xs text-red-600 mt-2 font-medium">避坑：购车前先询保费，选一体压铸覆盖率低的车型。</p>
+</div>
+<div class="bg-amber-50 rounded-xl border border-amber-200 p-5">
+<h4 class="font-bold text-amber-700 mb-2">配套缩水</h4>
+<p class="text-xs text-gray-700">宣传"标配激光雷达"，交付时变"选装"或取消。迭代快，配置可能随时变。</p>
+<p class="text-xs text-amber-600 mt-2 font-medium">避坑：合同逐项列明配置清单，含传感器数量和芯片型号。</p>
+</div>
+</div>
+</section>
+
+<!-- Guide -->
+<section id="guide" class="mb-12">
+<h2 class="text-2xl font-bold mb-6 border-l-4 border-indigo-500 pl-3">入行指南</h2>
+<div class="grid md:grid-cols-2 gap-4">
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+<h3 class="font-semibold mb-3">启动门槛</h3>
+<table class="w-full text-xs">
+<tr class="border-b border-gray-100"><td class="py-2 font-medium text-gray-500 w-24">启动资金</td><td class="py-2">开4S店300-800万；零部件千万级；就业零成本</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 font-medium text-gray-500">必备资质</td><td class="py-2">品牌授权+营业执照+汽车销售备案</td></tr>
+<tr class="border-b border-gray-100"><td class="py-2 font-medium text-gray-500">核心能力</td><td class="py-2">To C：销售/用户运营；To B：供应链/技术开发</td></tr>
+<tr><td class="py-2 font-medium text-gray-500">回本周期</td><td class="py-2">4S店好年景6-12月，价格战中2-3年</td></tr>
+</table>
+</div>
+<div class="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
+<h3 class="font-semibold mb-3">第一个月行动清单</h3>
+<ol class="text-xs space-y-2 text-gray-700">
+<li><span class="inline-block w-5 h-5 bg-indigo-100 text-indigo-700 rounded-full text-center font-bold mr-1">1</span>建立信息源：关注乘联会月度数据、中汽协报告、行业媒体</li>
+<li><span class="inline-block w-5 h-5 bg-indigo-100 text-indigo-700 rounded-full text-center font-bold mr-1">2</span>选赛道：三电/智驾/销售运营/供应链，根据自身背景定方向</li>
+<li><span class="inline-block w-5 h-5 bg-indigo-100 text-indigo-700 rounded-full text-center font-bold mr-1">3</span>去体验：走进5家不同品牌门店，试驾、体验、跟销售聊</li>
+<li><span class="inline-block w-5 h-5 bg-indigo-100 text-indigo-700 rounded-full text-center font-bold mr-1">4</span>学技能：三电补基础知识，智驾学Python+ML，销售练产品理解</li>
+</ol>
+</div>
+</div>
+</section>
+
+<!-- Speed Card -->
+<section class="mb-12">
+<div class="bg-gradient-to-br from-indigo-600 to-indigo-800 rounded-2xl p-8 text-white">
+<h2 class="text-xl font-bold mb-4">速通卡</h2>
+<p class="text-indigo-100 mb-4"><strong>一句话</strong>：把汽车从机械产品变成带轮子的智能设备，催生万亿级新产业链。</p>
+<p class="text-indigo-100 mb-6"><strong>核心逻辑</strong>：电池取代油箱、电机取代发动机、软件定义汽车。宁德时代提供电池、华为提供智驾、比亚迪什么都自己造。价格战打穿利润，技术战拉高门槛，出海战搬向全球。2025年渗透率过半，燃油车倒计时开始。</p>
+<div class="text-xs text-indigo-200">方法论：Renais 行业黑话速通法 | 2026年5月</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center text-xs text-gray-400 pt-8 border-t border-gray-200">
+<p>国内新能源汽车行业速通报告 · Renais 行业黑话速通法</p>
+<p class="mt-1">数据来源：中汽协、乘联会、各车企官方公告</p>
+</footer>
+
+</div>
+
+<script>
+// Sales Trend Chart
+new Chart(document.getElementById('salesChart'), {
+  type: 'line',
+  data: {
+    labels: ['2019', '2020', '2021', '2022', '2023', '2024', '2025'],
+    datasets: [{
+      label: '新能源乘用车零售销量（万辆）',
+      data: [120, 136, 352, 688, 949, 1089, 1281],
+      borderColor: '#4f46e5',
+      backgroundColor: 'rgba(79,70,229,0.1)',
+      fill: true,
+      tension: 0.3,
+      pointBackgroundColor: '#4f46e5',
+      pointRadius: 5
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: '#f3f4f6' }, ticks: { callback: v => v + '万' } },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// Market Share Chart
+new Chart(document.getElementById('shareChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['比亚迪 27.2%', '吉利 12.2%', '长安 6.2%', '五菱 6.0%', '特斯拉 4.9%', '鸿蒙智行 4.6%', '奇瑞 4.1%', '零跑 4.1%', '其他 30.7%'],
+    datasets: [{
+      data: [27.2, 12.2, 6.2, 6.0, 4.9, 4.6, 4.1, 4.1, 30.7],
+      backgroundColor: ['#4f46e5','#10b981','#f59e0b','#ef4444','#3b82f6','#8b5cf6','#ec4899','#14b8a6','#9ca3af'],
+      borderWidth: 2, borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'right', labels: { font: { size: 10 }, padding: 8 } } }
+  }
+});
+
+// Cost Structure Chart
+new Chart(document.getElementById('costChart'), {
+  type: 'bar',
+  data: {
+    labels: ['动力电池', '底盘', '电驱系统', '汽车电子', '其他部件'],
+    datasets: [{
+      label: '成本占比 (%)',
+      data: [38, 15, 13, 9, 25],
+      backgroundColor: ['#4f46e5','#10b981','#f59e0b','#ef4444','#9ca3af'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { beginAtZero: true, max: 50, grid: { color: '#f3f4f6' }, ticks: { callback: v => v + '%' } },
+      y: { grid: { display: false } }
+    }
+  }
+});
+
+// SVG Relationship Network
+const svgHTML = `
+<svg viewBox="0 0 700 450" xmlns="http://www.w3.org/2000/svg" style="max-width:700px;width:100%;">
+  <!-- Connections -->
+  <line x1="350" y1="100" x2="180" y2="200" stroke="#c7d2fe" stroke-width="1.5"/>
+  <line x1="350" y1="100" x2="520" y2="200" stroke="#c7d2fe" stroke-width="1.5"/>
+  <line x1="350" y1="100" x2="350" y2="260" stroke="#c7d2fe" stroke-width="1.5"/>
+  <line x1="180" y1="200" x2="100" y2="320" stroke="#c7d2fe" stroke-width="1"/>
+  <line x1="180" y1="200" x2="260" y2="320" stroke="#c7d2fe" stroke-width="1"/>
+  <line x1="520" y1="200" x2="440" y2="320" stroke="#c7d2fe" stroke-width="1"/>
+  <line x1="520" y1="200" x2="600" y2="320" stroke="#c7d2fe" stroke-width="1"/>
+  <line x1="350" y1="260" x2="260" y2="320" stroke="#c7d2fe" stroke-width="1"/>
+  <line x1="350" y1="260" x2="440" y2="320" stroke="#c7d2fe" stroke-width="1"/>
+  <line x1="350" y1="260" x2="350" y2="380" stroke="#c7d2fe" stroke-width="1"/>
+  <line x1="180" y1="200" x2="350" y2="260" stroke="#fecaca" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="520" y1="200" x2="350" y2="260" stroke="#fecaca" stroke-width="1" stroke-dasharray="4,3"/>
+  <line x1="100" y1="320" x2="260" y2="320" stroke="#e5e7eb" stroke-width="0.8"/>
+  <line x1="440" y1="320" x2="600" y2="320" stroke="#e5e7eb" stroke-width="0.8"/>
+  <line x1="350" y1="100" x2="100" y2="320" stroke="#e5e7eb" stroke-width="0.8" stroke-dasharray="3,3"/>
+  <line x1="350" y1="100" x2="600" y2="320" stroke="#e5e7eb" stroke-width="0.8" stroke-dasharray="3,3"/>
+
+  <!-- Hub nodes (larger) -->
+  <rect x="290" y="72" width="120" height="36" rx="18" fill="#4f46e5" stroke="#3730a3" stroke-width="2"/>
+  <text x="350" y="96" text-anchor="middle" fill="white" font-size="13" font-weight="600">三电系统</text>
+
+  <rect x="110" y="180" width="130" height="36" rx="18" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+  <text x="175" y="204" text-anchor="middle" fill="white" font-size="12" font-weight="600">宁德时代</text>
+
+  <rect x="458" y="180" width="120" height="36" rx="18" fill="#10b981" stroke="#047857" stroke-width="2"/>
+  <text x="518" y="204" text-anchor="middle" fill="white" font-size="12" font-weight="600">比亚迪</text>
+
+  <rect x="290" y="240" width="120" height="36" rx="18" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+  <text x="350" y="264" text-anchor="middle" fill="white" font-size="12" font-weight="600">价格战</text>
+
+  <!-- Edge nodes (smaller) -->
+  <rect x="50" y="305" width="100" height="30" rx="15" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="100" y="325" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="500">固态电池</text>
+
+  <rect x="210" y="305" width="100" height="30" rx="15" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+  <text x="260" y="325" text-anchor="middle" fill="#1d4ed8" font-size="10" font-weight="500">刀片电池</text>
+
+  <rect x="390" y="305" width="100" height="30" rx="15" fill="#d1fae5" stroke="#6ee7b7" stroke-width="1"/>
+  <text x="440" y="325" text-anchor="middle" fill="#047857" font-size="10" font-weight="500">一体化压铸</text>
+
+  <rect x="550" y="305" width="100" height="30" rx="15" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1"/>
+  <text x="600" y="325" text-anchor="middle" fill="#6d28d9" font-size="10" font-weight="500">城市NOA</text>
+
+  <rect x="290" y="365" width="120" height="30" rx="15" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
+  <text x="350" y="385" text-anchor="middle" fill="#92400e" font-size="10" font-weight="500">增程式/直营</text>
+
+  <!-- Legend -->
+  <rect x="20" y="420" width="12" height="12" rx="3" fill="#4f46e5"/>
+  <text x="38" y="431" font-size="9" fill="#6b7280">枢纽节点</text>
+  <rect x="110" y="420" width="12" height="12" rx="3" fill="#dbeafe"/>
+  <text x="128" y="431" font-size="9" fill="#6b7280">基础概念</text>
+  <rect x="200" y="420" width="12" height="12" rx="3" fill="#d1fae5"/>
+  <text x="218" y="431" font-size="9" fill="#6b7280">核心流程</text>
+  <rect x="290" y="420" width="12" height="12" rx="3" fill="#fef3c7"/>
+  <text x="308" y="431" font-size="9" fill="#6b7280">商业模式</text>
+  <rect x="380" y="420" width="12" height="12" rx="3" fill="#ede9fe"/>
+  <text x="398" y="431" font-size="9" fill="#6b7280">前沿信号</text>
+  <line x1="470" y1="426" x2="500" y2="426" stroke="#fecaca" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="506" y="431" font-size="9" fill="#6b7280">竞争/冲突</text>
+</svg>`;
+document.getElementById('svgContainer').innerHTML = svgHTML;
+</script>
+
+</body>
+</html>
