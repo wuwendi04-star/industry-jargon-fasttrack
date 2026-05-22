@@ -32,6 +32,11 @@
 <br><em>20 词速查地图</em>
 </p>
 
+<p align="center">
+<img src="examples/screenshot_pdf_deepdive.png" width="500" alt="完整版 逐词深挖">
+<br><em>逐词深挖：故事型 / 对比辨析型 / 场景走读型等不同写法</em>
+</p>
+
 > 完整示例文件见 [examples/](./examples/) 目录。
 
 ## 核心机制
